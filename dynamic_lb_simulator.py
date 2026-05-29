@@ -354,6 +354,10 @@ if __name__ == "__main__":
                     n_batch = 32
                     figure_flag = True
                     trace_dir = os.path.join(cur_dir, 'trace', md)
+                    trace_path = os.path.join(trace_dir, dataset + '.npy')
+                    if not os.path.exists(trace_path):
+                        print(f"Skipping missing trace: {os.path.relpath(trace_path, cur_dir)}")
+                        continue
                     output_dir = os.path.join(cur_dir, 'output')
                     algo_set = ['Default', 'DS-EPLB']
                     #algo_set = ['Default', 'DS-EPLB', 'Proposed'] #TODO: add proposed algorithm
@@ -362,6 +366,9 @@ if __name__ == "__main__":
                     params.append(Configure(dataset, model, n_red_experts, n_devices, n_nodes, n_layers, n_experts,
                                             collection_interval, exp_adjust_iters, n_batch, figure_flag, trace_dir,
                                             output_dir, algo_set, cpu_per_process, n_processes))
+
+    if not params:
+        print('No configured cases have available traces. Nothing to run.')
 
     for param in params:
         run(param)
