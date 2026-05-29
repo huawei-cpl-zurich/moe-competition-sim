@@ -25,6 +25,8 @@ Participant-style reference implementations are available under `submissions/`:
 - `submissions/hot_expert_baseline/submission.py`: simple baseline that assigns redundant slots
   to the hottest experts in each layer.
 
+See `USAGE.md` for the simulator workflow and the checklist for adding a new partition algorithm.
+
 ## Install
 
 ```bash
