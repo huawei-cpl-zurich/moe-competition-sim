@@ -23,6 +23,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from eplb_algorithms import rebalance
+from trace_loader import load_numeric_trace
 
 
 DATASETS = ("ShareGPT", "WildChat", "LmSys", "Mix")
@@ -80,10 +81,7 @@ def compute_redeploy_cost(old: np.ndarray, new: np.ndarray) -> int:
 
 
 def load_trace(trace_dir: Path, dataset: str) -> np.ndarray:
-    trace = np.load(trace_dir / f"{dataset}.npy")
-    trace = trace.copy()
-    trace[trace == 0] = 1
-    return trace
+    return load_numeric_trace(trace_dir / f"{dataset}.npy")
 
 
 def run_default(hotness: np.ndarray, ep: int) -> tuple[float, int, float]:
