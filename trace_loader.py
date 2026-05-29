@@ -8,10 +8,18 @@ from typing import Any
 import numpy as np
 
 
-OBJECT_ARRAY_ERRORS = (
+PICKLE_FALLBACK_ERRORS = (
     "Object arrays cannot be loaded when allow_pickle=False",
     "Array can't be memory-mapped: Python objects in dtype.",
+    "Cannot load file containing pickled data when allow_pickle=False",
 )
+
+
+def _is_pickle_fallback_error(exc: ValueError) -> bool:
+    message = str(exc)
+    if any(error in message for error in PICKLE_FALLBACK_ERRORS):
+        return True
+    return "pickle" in message.lower() and "trust" in message.lower()
 
 
 def _coerce_numeric_array(trace: Any, path: Path) -> np.ndarray:
@@ -31,7 +39,7 @@ def load_numeric_trace(
     max_iters: int | None = None,
     replace_zeros: bool = True,
 ) -> np.ndarray:
-    """Load a numeric 3D trace, falling back to pickle only for object arrays."""
+    """Load a numeric 3D trace, falling back to pickle only when needed."""
     trace_path = Path(path)
     if not trace_path.exists():
         raise FileNotFoundError(f"missing trace: {trace_path}")
@@ -39,7 +47,7 @@ def load_numeric_trace(
     try:
         loaded = np.load(trace_path, mmap_mode="r")
     except ValueError as exc:
-        if not any(message in str(exc) for message in OBJECT_ARRAY_ERRORS):
+        if not _is_pickle_fallback_error(exc):
             raise
         loaded = np.load(trace_path, allow_pickle=True)
 
