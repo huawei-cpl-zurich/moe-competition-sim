@@ -58,3 +58,6 @@ python dynamic_lb_simulator.py
 
 The default script evaluates the full experiment grid and expects the corresponding full trace set
 to be available locally. Use `quickstart.py` for a fresh-clone smoke test.
+
+See `USAGE.md` for the checklist of changes needed to add a new `dynamic_lb_simulator.py` test
+case.
