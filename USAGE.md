@@ -34,6 +34,8 @@ trace/
 ```
 
 Additional local traces can use the same directory structure, but they are ignored by git.
+Trace files should be numeric 3D `.npy` arrays. Object-array traces are supported with a guarded
+pickle fallback, so only use those files when they come from a trusted source.
 
 ## Reference Submissions
 

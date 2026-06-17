@@ -7,6 +7,8 @@ from functools import partial
 import multiprocessing as mp
 import os
 
+from trace_loader import load_numeric_trace
+
 mp.set_start_method("spawn", force=True)
 
 BALANCED_COMPUTE_SECONDS = 60.0
@@ -83,9 +85,7 @@ class DynamicAlg:
 
     def compute_hotness(self):
         trace_path = os.path.join(self.cfg.trace_dir, self.cfg.dataset + '.npy')
-        self.expert_hotness = np.load(trace_path)
-        mask = self.expert_hotness == 0
-        self.expert_hotness[mask] += 1  # ensure hotness is not zero
+        self.expert_hotness = load_numeric_trace(trace_path)
         print(self.expert_hotness.shape)
 
     @staticmethod

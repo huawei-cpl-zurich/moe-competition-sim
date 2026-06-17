@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from eplb_algorithms import rebalance
+from trace_loader import load_numeric_trace
 
 
 MODEL_SHAPES = {
@@ -75,12 +76,7 @@ def modeled_runtime_seconds(mean_par: float, transmit_amount: int | float) -> fl
 
 def load_trace(repo_root: Path, model: str, dataset: str, max_iters: int) -> np.ndarray:
     path = repo_root / "trace" / model / f"{dataset}.npy"
-    if not path.exists():
-        raise FileNotFoundError(f"missing sample trace: {path}")
-    trace = np.load(path, mmap_mode="r")[:max_iters]
-    trace = np.array(trace, copy=True)
-    trace[trace == 0] = 1
-    return trace
+    return load_numeric_trace(path, max_iters=max_iters)
 
 
 def run_default(hotness: np.ndarray, ep: int, n_layers: int, n_experts: int) -> tuple[float, int, float]:

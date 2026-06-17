@@ -17,6 +17,10 @@ trace/
 The full trace set is intentionally not committed. Generated outputs and additional local traces
 remain ignored by git.
 
+Traces are expected to be numeric 3D `.npy` arrays. The loader uses NumPy's safe numeric path for
+normal traces and only falls back to `allow_pickle=True` for object-array traces, so only load
+pickled traces from trusted sources.
+
 ## Reference Submissions
 
 Participant-style reference implementations are available under `submissions/`:
